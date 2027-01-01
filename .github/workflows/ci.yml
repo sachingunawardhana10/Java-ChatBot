@@ -35,10 +35,19 @@ jobs:
       # Step 4: Build and run tests
       - name: Build and test application
         run: ./mvnw --batch-mode --no-transfer-progress clean verify
+      - name: Display test failure details
+        if: always()
+        run: |
+          echo "===== SUREFIRE TEST REPORTS ====="
+          if [ -d target/surefire-reports ]; then
+            cat target/surefire-reports/*.txt
+          else
+            echo "No Surefire reports found."
+          fi  
 
       # Step 5: Upload generated JAR
       - name: Upload application artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: java-chatbot-build
           path: target/*.jar

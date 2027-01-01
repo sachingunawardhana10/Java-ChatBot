@@ -1,6 +1,8 @@
 package com.sachin.java_chatbot;
 
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.io.Resource;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -12,6 +14,9 @@ import reactor.core.publisher.Flux;
 public class ChatController {
 
     private final ChatClient chatClient;
+
+    @Value("classpath:/prompts/tutor.st")
+    private Resource tutorPrompt;
 
     // Build chat client builder, Creating a prototype ChatClient.Builder bean for inject into our class
     public ChatController(ChatClient.Builder builder){
@@ -38,8 +43,10 @@ public class ChatController {
     //Stream the answer endpoint
     // The stream() method let get an asynchronous response
     @GetMapping("/stream")
-    public Flux<String> stream(@RequestParam String q){
+    public Flux<String> stream(@RequestParam String q,
+        @RequestParam(defaultValue = "complete beginner") String level) {
         return chatClient.prompt()
+                .system(s -> s.text(tutorPrompt).param("level", level)) //return the text from tutor and fill in the blank called level.
                 .user(q)
                 .stream()
                 .content();

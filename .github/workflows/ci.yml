@@ -1,0 +1,46 @@
+
+name: Java Chatbot CI
+
+# Trigger workflow on every push and pull request
+on:
+  push:
+  pull_request:
+
+# Minimum permissions required
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and Test
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Checkout repository
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      # Step 2: Configure Java 21
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      # Step 3: Make Maven Wrapper executable
+      - name: Grant Maven Wrapper permissions
+        run: chmod +x ./mvnw
+
+      # Step 4: Build and run tests
+      - name: Build and test application
+        run: ./mvnw --batch-mode --no-transfer-progress clean verify
+
+      # Step 5: Upload generated JAR
+      - name: Upload application artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: java-chatbot-build
+          path: target/*.jar
+          if-no-files-found: error
+          retention-days: 7

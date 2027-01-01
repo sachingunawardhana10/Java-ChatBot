@@ -15,16 +15,7 @@ public class ChatController {
 
     // Build chat client builder, Creating a prototype ChatClient.Builder bean for inject into our class
     public ChatController(ChatClient.Builder builder){
-        this.chatClient = builder
-                .defaultSystem("""
-                        You are chatai, a friendly Java tutor from SL.
-                        Answer in three short sentences or less.
-                        If code helps, show one small, complete Java method on its own lines.
-                        Use plain text, no Markdown.
-                        """) /*  Creating chatClient with default system text in an @Configuration class simplifies
-                                 runtime you only need to specify the user text when calling chatClient, eliminating
-                                 the need to set a system your runtime code path.   */
-                .build();
+        this.chatClient = builder.build();
 
     }
 

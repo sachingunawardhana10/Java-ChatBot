@@ -1,5 +1,6 @@
 package com.sachin.java_chatbot;
 
+import org.springframework.ai.chat.client.AdvisorParams;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
@@ -17,6 +18,9 @@ public class ChatController {
 
     @Value("classpath:/prompts/tutor.st")
     private Resource tutorPrompt;
+
+    @Value("classpath:/prompts/quiz.st")
+    private Resource quizPrompt;
 
     // Build chat client builder, Creating a prototype ChatClient.Builder bean for inject into our class
     public ChatController(ChatClient.Builder builder){
@@ -50,6 +54,27 @@ public class ChatController {
                 .user(q)
                 .stream()
                 .content();
+    }
+
+    @GetMapping("/quiz")
+    public Quiz quiz(@RequestParam String topic,
+                     @RequestParam(defaultValue = "3") int count) {
+        Quiz quiz = chatClient.prompt()  // a new request
+                .user(u -> u.text(quizPrompt)  // template + blank
+                        .param("topic", topic)
+                        .param("count", count))
+                .advisors(AdvisorParams.ENABLE_NATIVE_STRUCTURED_OUTPUT)  // native structured output
+                .call()   // Send it and wait
+                .entity(Quiz.class);  // a Quiz object
+        for (QuizQuestion q : quiz.questions()){  // answerIndex outside the options? throw an error, ask again
+            if (q.answerIndex() < 0 || q.answerIndex() >= q.options().size()){
+                throw new IllegalStateException(
+                        "The AI marked an answer that doesn't exist. Please try again.");
+
+            }
+        }
+        return quiz;
+
     }
 
 

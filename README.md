@@ -12,13 +12,13 @@ A locally running AI chatbot application built using **Java, Spring Boot, Spring
 
 ## Tech Stack
 
-| Technology | Purpose |
-|---|---|
-| Java | Backend development |
+| Technology  | Purpose |
+|-------------|---|
+| Java        | Backend development |
 | Spring Boot | Backend application framework |
-| Spring AI | AI model integration |
-| Ollama | Running local LLMs |
-| HTML / CSS / JavaScript | Frontend technologies |
+| Spring AI   | AI model integration |
+| Ollama      | Running local LLMs |
+| REACT       | Frontend technologies |
 
 ## Architecture
 

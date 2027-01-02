@@ -5,7 +5,7 @@ const QUIZ_URL = "http://localhost:8080/quiz?count=3&topic=";
 
 export default function App() {
   const [messages, setMessages] = useState([
-    { role: "ai", text: "Hi! I'm your AI chatbot. Ask me anything." },
+    { role: "ai", text: "Hi! I'm your AI ChatBot. Ask me anything." },
   ]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
